@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>우리의 이웃, 도시새가 살아가는 법</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#b9e1f4;--sky2:#dff1fb;--ink:#17325c;--card:#fff;--ci:#223;--pill:#f4c21b;--g:#b7d98a;--gd:#3f8a1e;--cloud:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sky);color:var(--ink);font-family:'Jua','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:20px;line-height:1.6}
+section{padding:72px max(20px,calc((100% - 1100px)/2));text-align:center;position:relative;overflow-x:clip}
+h1{font-size:clamp(30px,7.5vw,88px);line-height:1.15;margin:0 0 16px;font-weight:400}
+h2{font-size:clamp(28px,4.5vw,44px);margin:0 0 12px;font-weight:400}
+button{font:inherit;cursor:pointer;border:0}
+button:focus-visible{outline:4px solid var(--gd);outline-offset:3px}
+#hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.sub{font-size:clamp(20px,3vw,32px);color:var(--ink);opacity:.85}
+.cloud{position:absolute;z-index:0;width:var(--w,180px);height:calc(var(--w,180px)*.3);background:var(--cloud);border-radius:99px;opacity:.95;will-change:transform}
+.cloud::before,.cloud::after{content:"";position:absolute;background:inherit;border-radius:50%}
+.cloud::before{width:46%;height:150%;left:14%;top:-70%}
+.cloud::after{width:34%;height:115%;left:52%;top:-48%}
+section>*:not(.cloud){position:relative;z-index:1}
+html{scrollbar-width:none}::-webkit-scrollbar{display:none}
+#sb{position:fixed;right:6px;top:70px;bottom:70px;width:10px;border-radius:9px;background:rgba(255,255,255,.35);z-index:50;touch-action:none}
+#sb i{position:absolute;left:50%;top:0;width:54px;height:20px;margin-left:-27px;background:var(--cloud);border-radius:99px;box-shadow:0 2px 6px rgba(0,40,80,.25);cursor:grab}
+#sb i::before,#sb i::after{content:"";position:absolute;background:inherit;border-radius:50%}
+#sb i::before{width:24px;height:24px;left:9px;top:-12px}#sb i::after{width:18px;height:18px;left:28px;top:-8px}
+#mini{position:fixed;left:0;right:0;top:0;padding:calc(8px + env(safe-area-inset-top,0px)) 16px 8px;background:var(--sky);text-align:center;font-size:20px;z-index:40;opacity:0;transform:translateY(-100%);transition:.3s}
+#mini.on{opacity:1;transform:none}
+.hb img{width:100%;height:100%;object-fit:contain;display:block}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.go{margin-top:36px;background:var(--pill);color:#222;border-radius:99px;padding:14px 30px;font-size:22px}
+#hero .hb{width:min(320px,60vw);height:min(280px,52vw);margin-top:28px;background:none;padding:0;position:relative}
+.intro p{margin:6px 0}
+.lg{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.ch{display:inline-block;background:var(--card);color:var(--ci);border-radius:99px;padding:4px 14px;font-size:17px;margin:3px}
+.stage{display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,3vw,40px);touch-action:pan-y;position:relative;height:var(--sh)}
+.stage::after{content:"";position:absolute;left:0;right:0;top:100%;height:6px;background:var(--wire);border-radius:3px;z-index:0}
+.ar{flex:none;align-self:center;width:58px;height:66px;background:var(--pill);font-size:0;transition:transform .15s}#pv{clip-path:polygon(100% 0,100% 100%,0 50%)}#nx{clip-path:polygon(0 0,0 100%,100% 50%)}.ar:hover{transform:scale(1.12)}.ar:focus-visible{filter:brightness(.8)}
+.bb{background:none;padding:0;position:relative}
+.bb{display:flex;align-items:flex-end;justify-content:center;width:var(--W0);z-index:1}.bb img{height:auto;display:block;position:relative;transition:transform .25s}
+.bb:hover img{transform:translateY(-6px) scale(1.03)}
+.hint{position:absolute;top:0;right:-6px;background:var(--card);color:var(--ci);border-radius:16px;padding:2px 12px;font-size:16px}
+.nm{display:inline-block;background:var(--pill);color:#222;border-radius:99px;padding:6px 36px;font-size:32px;margin-top:30px;position:relative;z-index:2}
+.dots{display:flex;gap:10px;justify-content:center;margin:18px 0}
+.dots button{width:18px;height:18px;border-radius:50%;background:#8fc6e8;padding:0}
+.dots button.on{background:#2f78b0;transform:scale(1.25)}
+.card{display:none;max-width:640px;margin:20px auto 0;background:var(--card);color:var(--ci);border-radius:28px;padding:22px 26px;text-align:left;position:relative}
+.card.open{display:block;animation:pop .25s}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+.card h3{margin:0 0 6px;font-size:30px;font-weight:400}
+.card p{margin:8px 0}
+.x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;background:var(--g);color:#222;font-size:20px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{background:var(--sky2);color:var(--ci);border-radius:16px;padding:8px 16px;font-size:18px}
+.opt.ok{background:#8fd16a;color:#10300a}.opt.no{background:#f4a8a0;color:#4a0f0a}
+.row{overflow-x:auto;padding:30px 0 12px;--u:clamp(3px,.27vw,3.4px)}
+.rin{display:flex;align-items:flex-end;justify-content:safe center;width:max-content;min-width:100%;position:relative;gap:calc(var(--u)*7)}
+.rin::before{content:"";position:absolute;left:0;right:0;bottom:86px;height:6px;background:var(--wire);border-radius:3px;z-index:0}
+.nmz{display:flex;justify-content:center;align-items:flex-start;height:20px;line-height:17px;font-size:13px}.nmz span{white-space:nowrap;text-align:center}.note{font-size:17px;opacity:.85;margin-top:6px}
+.it{flex:none;text-align:center;font-size:14px;line-height:1.3;padding:0}
+.st{display:flex;justify-content:center;position:relative}
+.st img{position:relative;z-index:1}
+.it .bar{margin:46px auto 4px}
+.it img{display:block;height:auto;transform-origin:50% 100%;transition:transform .25s}
+.it:hover img{transform:scale(1.12)}
+.bar{background:var(--g);color:#1d3a0c;border-radius:6px;height:22px;line-height:22px;font-size:13px;white-space:nowrap;margin:2px auto 4px}
+.game{max-width:560px;margin:0 auto;background:var(--card);color:var(--ci);border-radius:32px;padding:26px}
+.game>img{width:240px;max-width:70%;height:auto}
+.fd{display:flex;gap:14px;justify-content:center;margin:16px 0}
+.fd button{background:var(--sky2);border-radius:24px;padding:12px 18px;font-size:44px;line-height:1.1}
+.fd small{display:block;font-size:16px;color:var(--ci)}
+.fb{min-height:34px;font-size:24px}
+.ic{height:1.3em;width:auto;vertical-align:-.3em}.fd .ic{height:52px;vertical-align:baseline}
+#intro{height:230vh;padding-top:0;padding-bottom:0}#intro>.stick{position:sticky;top:0;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:40px 0}
+.intro p{font-size:clamp(19.6px,2.6vw,28px)}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+.tx{margin:0 0 8px}.tg{background:var(--g);color:#2b4a14;border-radius:99px;padding:2px 14px;font-size:17px}.tg2{color:#4f7a22;font-size:16px;margin-left:8px}
+:root{--wire:#5d6a75;--W0:min(66vw,460px);--sh:calc(var(--W0)*0.6538 + 14px);--ov:0.2461}
+#info{margin-top:4mm}
+.stage>.hint{top:0;right:max(6px,calc(50% - var(--W0)/2 - 44px));pointer-events:none;z-index:3}.ar{z-index:3}
+html{-webkit-tap-highlight-color:transparent}
+.cloud{transition:translate .7s ease-out}
+.swh{display:none;font-size:16px;opacity:.85;margin:4px 0}
+.ms{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;max-width:820px;margin:18px auto}
+.slot{background:var(--card);color:var(--ci);border-radius:24px;padding:12px;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:18px}
+.slot.empty{border:3px dashed #8fc6e8;background:rgba(255,255,255,.55);cursor:pointer}
+.slot img{width:100%;height:150px;object-fit:cover;border-radius:16px}
+.slot select{font:inherit;font-size:16px;border-radius:12px;border:2px solid #8fc6e8;padding:4px 8px;max-width:100%}
+.slot .rm{background:var(--sky2);color:var(--ci);border-radius:99px;padding:2px 14px;font-size:15px}
+.prog{font-size:24px;margin:6px 0}.priv{font-size:15px;opacity:.8}
+.rules{max-width:820px;margin:18px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;text-align:left}
+.rule{background:var(--card);color:var(--ci);border-radius:24px;padding:18px 22px;display:flex;gap:14px;align-items:center}
+.rule b{flex:none;width:44px;height:44px;border-radius:50%;background:var(--pill);display:grid;place-items:center;font-size:24px;font-weight:400}
+.rule small{display:block;font-size:16px;opacity:.8}
+footer p{margin:2px 0}
+p,h2,h3,.sub{word-break:keep-all}h2,.intro p{text-wrap:balance}
+.win{position:fixed;inset:0;background:rgba(10,40,70,.45);display:grid;place-items:center;z-index:100;overflow:hidden}.win[hidden]{display:none}
+.wbox{background:var(--card);color:var(--ci);border-radius:32px;padding:30px 36px;max-width:min(90vw,420px);text-align:center;animation:pop .3s}.wbox .big{font-size:64px;line-height:1.2}.wbox h3{font-size:34px;font-weight:400;margin:4px 0}.wbox .go{margin-top:8px}
+.conf{position:absolute;top:-40px;animation:fall 2.6s linear forwards;pointer-events:none}@keyframes fall{to{transform:translateY(115vh) rotate(360deg)}}
+@media (max-width:640px){
+body{font-size:18px}
+section{padding-top:48px;padding-bottom:48px}
+:root{--W0:min(56vw,460px)}
+.stage{gap:4px}.ar{width:44px;height:54px}
+.nm{font-size:26px;padding:4px 28px}
+.card{padding:18px}.card h3{font-size:26px}
+.game{padding:18px}.fd{flex-wrap:wrap}.fd button{font-size:18px;padding:10px 14px}.fd .ic{height:44px}
+.go{padding:12px 22px;font-size:20px}
+#sb{width:6px;right:2px}#sb i{width:38px;height:14px;margin-left:-19px}
+.rin{padding:0 28px}
+.row{-webkit-mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent)}
+}
+footer{padding:36px 20px;text-align:center;font-size:16px;opacity:.8}
+</style>
+</head>
+<body>
+<div id="mini">우리의 이웃, 도시새가 살아가는 법</div><div id="sb"><i></i></div>
+<section id="hero">
+<h1 id="logo">우리의 이웃,<br>도시새가 살아가는 법</h1>
+<div class="sub">우리 주변에는 어떤 새들이 살고 있을까요?</div>
+<button class="hb" id="hb" aria-label="새를 누르면 다른 새가 나와요"></button>
+<button class="go" onclick="go('intro')">새 친구 만나러 가기 ↓</button>
+</section>
+
+<section id="intro" class="intro">
+<div class="stick">
+<h2>아침 등굣길에 만난 소리</h2>
+<p>아침에 학교 가는 길, 나무 위에서 “짹짹” 소리가 들린 적 있나요?</p>
+<p>그건 바로 우리 이웃에 사는 새들이에요!</p>
+<p>이 새들은 도시에서 살아가는 방법을 저마다 다르게 찾았어요.</p>
+<p>어디에 집을 짓는지, 무엇을 먹는지 함께 알아볼까요?</p>
+<div class="lg"><span class="ch" data-i="b">곤충</span><span class="ch" data-i="g">곡물</span><span class="ch" data-i="f">열매</span><span class="ch" data-i="h">사람이 만든 곳에 집 짓는 새</span></div>
+<p style="font-size:17px;margin-top:14px">새를 눌러 보세요. 더 많은 이야기가 나와요!</p>
+<button class="go" onclick="go('meet')">첫 번째 새 만나기 ↓</button>
+</div>
+</section>
+
+<section id="meet">
+<h2>새 친구 10마리</h2>
+<div class="stage" id="stage"><span class="hint">눌러 보세요!</span>
+<button class="ar" id="pv" aria-label="이전 새">◀</button>
+<button class="bb" id="bird" aria-label="새를 누르면 설명이 열려요"></button>
+<button class="ar" id="nx" aria-label="다음 새">▶</button>
+</div>
+<div class="nm" id="nm"></div>
+<div id="info"></div>
+<div class="dots" id="dots"></div>
+<div class="card" id="card"></div>
+</section>
+
+<section id="size">
+<h2>새들의 키를 재볼까요?</h2>
+
+<p class="swh" id="swh">← 옆으로 밀어서 10마리를 모두 보세요 →</p>
+<div class="row" id="row"></div>
+<p class="note">※ 막대에 적힌 크기는 꼬리까지 포함한 몸길이(체장)예요. (출처: 국립중앙과학관)</p>
+</section>
+
+<section id="gm">
+<h2>새 먹이 급식 게임</h2>
+<div class="game" id="game"></div>
+</section>
+<section id="end">
+<h2>오늘 우리 동네에서 새 3마리 찾아보기</h2>
+<p>학교 가는 길, 놀이터, 공원에서 새를 찾아 사진을 찍어 올려 보세요.</p>
+<div class="ms" id="ms"></div>
+<div class="prog" id="prog"></div>
+<p class="priv">사진은 내 기기에만 저장되고 인터넷에 올라가지 않아요.</p>
+<h2 style="margin-top:44px">새를 만났을 때 지켜요 🐦</h2>
+<div class="rules"><div class="rule"><b>1</b><span>조용히 다가가기<small>큰 소리를 내거나 뛰어가면 새가 놀라요.</small></span></div><div class="rule"><b>2</b><span>먹이 주지 않기<small>새가 스스로 먹이를 찾는 힘을 잃을 수 있어요.</small></span></div><div class="rule"><b>3</b><span>둥지 건드리지 않기<small>둥지 속 알과 새끼가 위험해질 수 있어요.</small></span></div></div>
+</section>
+<div class="win" id="win" hidden><div class="wbox"><div class="big">🎉</div><h3>미션 완료!</h3><p>오늘 새 3마리를 모두 찾았어요.<br>정말 멋진 새 탐험가예요!</p><button class="go" id="wx">닫기</button></div></div>
+<footer><p>출처</p><p>새의 크기(체장)와 정보: 국립중앙과학관</p><p>도시 새 인포그래픽 포스터를 바탕으로 만든 웹페이지예요.</p></footer>
+
+<script>
+const IMG={"집비둘기": "assets/birds/feral-pigeon.png", "박새": "assets/birds/great-tit.png", "참새": "assets/birds/sparrow.png", "직박구리": "assets/birds/bulbul.png", "까치": "assets/birds/magpie.png", "붉은머리오목눈이": "assets/birds/parrotbill.png", "곤줄박이": "assets/birds/varied-tit.png", "물까치": "assets/birds/azure-winged-magpie.png", "큰부리까마귀": "assets/birds/large-billed-crow.png", "멧비둘기": "assets/birds/turtle-dove.png"};
+const ICO={"b": "assets/icons/bug.png", "g": "assets/icons/grain.png", "f": "assets/icons/fruit.png", "h": "assets/icons/building.png"};
+const $=s=>document.querySelector(s);
+const LG={"집비둘기": [0.8715, 0.9992], "박새": [0.8914, 0.9988], "참새": [0.8914, 0.9988], "직박구리": [1.1068, 0.8567], "까치": [0.8756, 0.7303], "붉은머리오목눈이": [0.8987, 0.9988], "곤줄박이": [0.9309, 0.9989], "물까치": [0.877, 0.7309], "큰부리까마귀": [0.7797, 0.9842], "멧비둘기": [0.8715, 0.9992]};const SZ={"집비둘기": [0.6552, 0.4852], "박새": [0.6917, 0.3976], "참새": [0.7091, 0.3971], "직박구리": [0.6895, 0.5149], "까치": [1.0, 0.404], "붉은머리오목눈이": [0.6874, 0.3976], "곤줄박이": [0.6875, 0.3911], "물까치": [0.9981, 0.4043], "큰부리까마귀": [0.7638, 0.5615], "멧비둘기": [0.6552, 0.4852]};const dz=n=>(-(1-LG[n][1])*LG[n][0]).toFixed(4);
+const RL={"집비둘기": 0.9806, "박새": 0.8543, "참새": 0.8569, "직박구리": 0.65, "까치": 0.8082, "붉은머리오목눈이": 0.8547, "곤줄박이": 0.8558, "물까치": 0.8115, "큰부리까마귀": 0.8709, "멧비둘기": 0.9807};
+const F={b:['🐛','곤충'],g:['🌾','곡물'],f:['🍎','열매']};
+const B=[
+['붉은머리오목눈이','13cm',13,'bgf',0,'덤불 낮은 가지에 풀과 거미줄로 항아리 모양 집을 지어요.','약 20~30마리가 무리 지어 다녀요.','붉은머리오목눈이는 몇 마리가 무리 지어 다닐까요?',['약 20~30마리','딱 2마리','1000마리'],['#8b4a2b','#c4967a','#8b4a2b','#8497b0','#8b4a2b',58]],
+['참새','14cm',14,'bg',1,'돌 틈이나 처마 밑에 집을 짓고, 곤충과 벼, 풀씨를 먹어요.','새끼 키우는 때가 아니면 친구들과 떼 지어 다녀요.','참새는 어디에 집을 지을까요?',['처마 밑','바닷속','구름 위'],['#8b5230','#8a7a6a','#8b5230','#d9d4cc','#8b5230',58]],
+['박새','14cm',14,'bgf',1,'나무 구멍이나 건물 틈에 집을 짓고, 곤충을 주로 먹어요.','가지를 옮겨 다니며 먹이를 찾아요.','박새가 주로 먹는 것은?',['곤충','돌멩이','과자'],['#2b2b2b','#f6e28a','#8497b0','#d9d9d9','#2b2b2b',58,'#9bb06a']],
+['곤줄박이','14cm',14,'bg',1,'나무 구멍이나 건물 틈에 이끼로 집을 지어요.','겨울을 대비해 종자를 저장해 둬요.','곤줄박이가 겨울에 하는 일은?',['종자 저장하기','겨울잠 자기','바다 건너기'],['#2b2b2b','#b0673f','#8497b0','#d9d9d9','#b0673f',58]],
+['직박구리','28cm',28,'bf',0,'잎에 가려진 나뭇가지에 밥그릇 모양 집을 짓고, 곤충과 열매를 먹어요.','대부분 나무 위에서 지내고 땅에는 거의 내려오지 않아요.','직박구리의 집은 어떤 모양일까요?',['밥그릇 모양','네모 상자','우산 모양'],['#8c8c8c','#cfcfcf','#555','#eee','#555',74]],
+['집비둘기','29~35cm',32,'bgf',1,'건물이나 나무에 집을 짓고, 낟알과 과일, 곤충, 음식물 찌꺼기까지 먹어요.','바위비둘기를 길들여 개량한 새예요.','집비둘기의 조상 새는 누구일까요?',['바위비둘기','독수리','펭귄'],['#6a6a6a','#c9c9c9','#9a9a9a','#666','#9a9a9a',40]],
+['멧비둘기','31~33cm',32,'gf',0,'작은 나뭇가지로 엉성하게 집을 짓고 알을 2개 낳아요.','우리 주변에서 아주 흔하게 볼 수 있는 텃새예요.','멧비둘기는 알을 몇 개 낳을까요?',['2개','10개','0개'],['#8a7a6a','#d8d0c8','#8a7a6a','#7a3a10','#b8a898',40]],
+['물까치','37~39cm',38,'bgf',0,'큰 나무 위에 마른 가지와 이끼, 흙으로 오목한 집을 지어요.','겨울에는 평지로 내려와요.','물까치는 겨울에 어디로 내려올까요?',['평지','바다','구름 위'],['#222','#c9c4bd','#0a9ac0','#c9c4bd','#0a9ac0',74]],
+['까치','45~48cm',46.5,'bgf',1,'큰 나무나 전신주에 가지와 철사로 집을 지어요.','집을 해마다 새로 지어요.','까치는 집을 어떻게 지을까요?',['해마다 새로 지어요','한 번 지으면 평생 살아요','집이 없어요'],['#1a1a1a','#f7f3e0','#2f6389','#fff','#2f6389',74]],
+['큰부리까마귀','57cm',57,'bgf',0,'큰 나무 위에 나뭇가지로 집을 짓고, 잡초, 과일, 곤충, 작은 동물까지 먹어요.','부리가 날카롭고 힘이 세서 고기도 찢어 먹어요.','큰부리까마귀의 부리는 어떨까요?',['날카롭고 힘이 세요','아주 작아요','솜처럼 부드러워요'],['#111','#111','#111','#333','#111',60]]
+];
+function sv(n,st=''){return `<img src="${IMG[n]}" alt="${n}" style="${st}">`}
+const ic=k=>`<img class="ic" src="${ICO[k]}" alt="">`;
+const TX={참새:['참새목','참새과'],박새:['참새목','박새과'],곤줄박이:['참새목','박새과'],붉은머리오목눈이:['참새목','붉은머리오목눈이과'],직박구리:['참새목','직박구리과'],멧비둘기:['비둘기목','비둘기과'],집비둘기:['비둘기목','비둘기과'],물까치:['참새목','까마귀과'],까치:['참새목','까마귀과'],큰부리까마귀:['참새목','까마귀과']};
+const fm=c=>[...c].map(k=>`<span class="ch">${ic(k)} ${F[k][1]}</span>`).join('');
+document.querySelectorAll('[data-i]').forEach(e=>e.insertAdjacentHTML('afterbegin',ic(e.dataset.i)+' '));
+const shuf=a=>{a=[...a];for(let j=a.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]]}return a};
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+let hi=B.findIndex(d=>d[0]==='참새'),hc=0;
+function hero(){$('#hb').innerHTML=sv(B[hi][0])+`<span class="hint">${hc?B[hi][0]:'눌러 보세요!'}</span>`;
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)$('#hb img').animate([{transform:'scale(.8) rotate(-6deg)'},{transform:'scale(1.06) rotate(2deg)'},{transform:'none'}],{duration:380,easing:'ease-out'})}
+$('#hb').onclick=()=>{hi=(hi+1)%B.length;hc=1;hero();show(hi,0)};hero();
+
+let i=0;
+function show(n,sy=1){
+ i=(n+B.length)%B.length;const d=B[i];
+ const[zs,cx]=SZ[d[0]];$('#bird').innerHTML=sv(d[0],`width:calc(var(--W0)*${zs});margin-bottom:calc(var(--W0)*${zs}*${dz(d[0])});left:calc(var(--W0)*${zs}*${(.5-cx).toFixed(4)})`);
+ $('#nm').textContent=d[0];
+ $('#info').innerHTML=fm(d[3])+`<span class="ch">크기 ${d[1]}</span>`+(d[4]?`<span class="ch">${ic('h')} 사람이 만든 곳에도 집을 지어요</span>`:'');
+ $('#dots').innerHTML=B.map((_,j)=>`<button class="${j===i?'on':''}" data-j="${j}" aria-label="${B[j][0]}"></button>`).join('');
+ const o=shuf([0,1,2]);
+ $('#card').className='card';
+ $('#card').innerHTML=`<button class="x" aria-label="닫기">✕</button><h3>${d[0]}</h3><p class="tx"><span class="tg">${TX[d[0]][0]}</span><span class="tg2">${TX[d[0]][1]}</span></p><p>📖 <b>이런 새예요</b><br>${d[5]}</p><p>🌟 <b>재미있는 사실</b><br>${d[6]}</p><p>❓ <b>퀴즈</b> ${d[7]}</p><div class="opts">${o.map(k=>`<button class="opt" data-a="${k===0?1:0}">${['①','②','③'][o.indexOf(k)]} ${d[8][k]}</button>`).join('')}</div><p class="fb" id="qf"></p>`;
+ if(sy){hi=i;hc=1;hero()}
+}
+$('#pv').onclick=()=>show(i-1);$('#nx').onclick=()=>show(i+1);
+$('#bird').onclick=()=>$('#card').classList.toggle('open');
+$('#dots').onclick=e=>{if(e.target.dataset.j)show(+e.target.dataset.j)};
+$('#card').onclick=e=>{
+ if(e.target.classList.contains('x'))$('#card').classList.remove('open');
+ if(e.target.classList.contains('opt')){const ok=e.target.dataset.a==='1';e.target.classList.add(ok?'ok':'no');$('#qf').textContent=ok?'정답이에요! 🎉':'다시 생각해 봐요 🤔'}
+};
+let sx=0;const stg=$('#stage');
+stg.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+stg.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)show(i+(dx<0?1:-1))});
+document.addEventListener('keydown',e=>{const r=$('#meet').getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)}});
+show(0,0);
+
+$('#row').innerHTML='<div class="rin">'+['붉은머리오목눈이','참새','박새','곤줄박이','직박구리','물까치','까치','집비둘기','멧비둘기','큰부리까마귀'].map(n=>B.find(d=>d[0]===n)).map(d=>`<div class="it"><div class="st">${sv(d[0],`width:calc(${d[2]}*var(--u)*${RL[d[0]]});margin-bottom:calc(${d[2]}*var(--u)*${RL[d[0]]}*${dz(d[0])})`)}</div><div class="bar" style="width:calc(${d[2]}*var(--u)*${RL[d[0]]})">${d[1]}</div><div class="nmz"><span>${d[0]==='붉은머리오목눈이'?'붉은머리<br>오목눈이':d[0]}</span></div></div>`).join('')+'</div>';
+
+const G=['참새','곤줄박이','멧비둘기','직박구리'].map(n=>B.find(d=>d[0]===n));
+let q=0,sc=0,tried=false;
+function ask(){
+ const g=$('#game');
+ if(q>=G.length){g.innerHTML=`<h3 style="font-size:34px;font-weight:400">먹이 박사!</h3><p>${G.length}문제 중 ${sc}문제를 한 번에 맞혔어요.</p><button class="go" id="rs">다시 하기</button>`;$('#rs').onclick=()=>{q=0;sc=0;ask()};return}
+ const d=G[q];tried=false;
+ g.innerHTML=`${sv(d[0])}<h3 style="font-size:28px;font-weight:400;margin:4px 0">${d[0]}가 안 먹는 건 뭘까요?</h3><div class="fd">${['b','g','f'].map(k=>`<button data-k="${k}">${ic(k)}<small>${F[k][1]}</small></button>`).join('')}</div><div class="fb" id="fb"></div><div id="nxq"></div>`;
+}
+$('#game').onclick=e=>{
+ const bt=e.target.closest('button[data-k]');if(!bt)return;
+ const d=G[q],miss=['b','g','f'].find(k=>!d[3].includes(k));
+ if(bt.dataset.k===miss){if(!tried)sc++;$('#fb').textContent='정답이에요! 🎉 '+d[0]+'는 '+[...d[3]].map(k=>F[k][1]).join('과 ')+'을(를) 먹어요.';$('#nxq').innerHTML='<button class="go" id="nq" style="margin-top:8px">'+(q===G.length-1?'결과 보기':'다음 문제 →')+'</button>';$('#nq').onclick=()=>{q++;ask()}}
+ else{tried=true;$('#fb').textContent='다시 생각해 봐요 🤔'}
+};
+document.querySelectorAll('section').forEach((e,k)=>{for(let j=0;j<3;j++){const c=document.createElement('div');c.className='cloud';c.dataset.s=((j%2?-1:1)*(.06+((j*3+k*2)%5)*.03)).toFixed(3);c.style.cssText=`--w:${130+((j*50+k*30)%150)}px;left:${10+((j*35+k*20)%75)}%;top:${6+((j*38+k*19)%72)}%`;e.prepend(c)}});
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,logo=$('#logo'),mini=$('#mini'),sb=$('#sb'),th=sb.firstElementChild,cl=[...document.querySelectorAll('.cloud')];let tk=0;
+const IS=$('#intro'),II=[...document.querySelectorAll('#intro .stick>*')];II.forEach(e=>e.classList.add('rv'));
+function intro(y,H){const r=IS.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-H)));
+ II.forEach((e,i)=>e.classList.toggle('in',i===0?r.top<H*.6:p>=.06+(i-1)*.115))}
+function tick(){tk=0;const y=scrollY,H=innerHeight,mx=document.documentElement.scrollHeight-H;
+ if(!rm){cl.forEach(c=>{const d=y-c.parentElement.offsetTop;c.style.transform=`translate3d(${d*c.dataset.s}px,${d*c.dataset.s*-.35}px,0)`});
+ const p=Math.min(y/(H*.9),1);logo.style.transform=`translateY(${y*.35}px) scale(${1-p*.35})`;logo.style.opacity=1-p*.85}
+ intro(y,H);mini.classList.toggle('on',y>H*.7);th.style.top=(mx>0?y/mx:0)*(sb.clientHeight-20)+'px'}
+addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:true});addEventListener('resize',tick);tick();
+function sbm(e){const r=sb.getBoundingClientRect(),f=Math.min(1,Math.max(0,(e.clientY-r.top-10)/(r.height-20)));scrollTo({top:f*(document.documentElement.scrollHeight-innerHeight),behavior:'instant'})}
+sb.onpointerdown=e=>{sb.setPointerCapture(e.pointerId);sbm(e);sb.onpointermove=sbm};sb.onpointerup=()=>sb.onpointermove=null;
+const rw=$('#row'),sw=$('#swh');
+function chk(){sw.style.display=rw.scrollWidth>rw.clientWidth+4&&!rw.dataset.m?'block':'none'}
+chk();addEventListener('resize',chk);rw.addEventListener('scroll',()=>{rw.dataset.m=1;chk()},{passive:true});
+let mq=0;
+if(matchMedia('(hover:hover)').matches&&!rm){addEventListener('pointermove',e=>{if(mq)return;mq=requestAnimationFrame(()=>{mq=0;cl.forEach(c=>{const r=c.getBoundingClientRect(),dx=r.left+r.width/2-e.clientX,dy=r.top+r.height/2-e.clientY,d=Math.hypot(dx,dy)||1,f=d<280?(1-d/280)*70:0;c.style.translate=`${dx/d*f}px ${dy/d*f}px`})})});document.addEventListener('pointerleave',()=>cl.forEach(c=>c.style.translate='0 0'))}
+const MN=B.map(d=>d[0]);let ph=[null,null,null];
+try{const t=JSON.parse(localStorage.getItem('bp3')||'null');if(Array.isArray(t)&&t.length===3)ph=t}catch(e){}
+const msv=()=>{try{localStorage.setItem('bp3',JSON.stringify(ph))}catch(e){}};
+function shrink(f,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.8))};im.src=r.result};r.readAsDataURL(f)}
+function mr(){$('#ms').innerHTML=ph.map((p,i)=>p?`<div class="slot"><img src="${p.s}" alt="내가 찍은 새 사진 ${i+1}"><select data-n="${i}" aria-label="새 이름">${['잘 모르겠어요',...MN].map(n=>`<option${n===p.n?' selected':''}>${n}</option>`).join('')}</select><button class="rm" data-r="${i}">지우기</button></div>`:`<label class="slot empty"><b style="font-size:40px;font-weight:400">+</b>새 ${i+1}<small>사진 올리기</small><input type="file" accept="image/*" data-i="${i}" hidden></label>`).join('');const c=ph.filter(Boolean).length;$('#prog').textContent=c>=3?'🎉 미션 완료! 새 탐험가 완성!':`${c}/3마리 찾았어요`}
+$('#ms').onchange=e=>{const t=e.target;if(t.dataset.i!==undefined&&t.files[0])shrink(t.files[0],s=>{ph[+t.dataset.i]={s,n:'잘 모르겠어요'};msv();mr();if(ph.filter(Boolean).length===3)win()});else if(t.dataset.n!==undefined){ph[+t.dataset.n].n=t.value;msv()}};
+$('#ms').onclick=e=>{const r=e.target.dataset.r;if(r!==undefined){ph[+r]=null;msv();mr()}};
+mr();
+function win(){const w=$('#win');w.hidden=false;if(!rm)for(let i=0;i<16;i++){const c=document.createElement('span');c.className='conf';c.textContent=['🎉','✨','🐦','🌟'][i%4];c.style.cssText=`left:${Math.random()*100}%;animation-delay:${Math.random()*.8}s;font-size:${22+Math.random()*18}px`;w.appendChild(c)}}
+$('#wx').onclick=()=>{const w=$('#win');w.hidden=true;w.querySelectorAll('.conf').forEach(e=>e.remove())};
+$('#win').onclick=e=>{if(e.target.id==='win')$('#wx').click()};
+ask();
+</script>
+</body>
+</html>
